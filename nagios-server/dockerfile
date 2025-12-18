@@ -1,0 +1,25 @@
+FROM ubuntu:22.04
+
+RUN apt-get update && apt-get install -y \
+    apache2 \
+    php \
+    php-gd \
+    libgd-dev \
+    nagios4 \
+    nagios-plugins \
+    nagios-nrpe-plugin \
+    && apt-get clean
+
+COPY nagios.cfg /etc/nagios4/nagios.cfg
+COPY cgi.cfg /etc/nagios4/cgi.cfg
+COPY commands.cfg /etc/nagios4/objects/commands.cfg
+COPY contacts.cfg /etc/nagios4/objects/contacts.cfg
+COPY hosts.cfg /etc/nagios4/objects/hosts.cfg
+COPY services.cfg /etc/nagios4/objects/services.cfg
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+EXPOSE 80
+
+CMD ["/entrypoint.sh"]

@@ -1,0 +1,10 @@
+flowchart TD
+
+User --> NagiosUI[Nagios Web UI]
+NagiosUI --> NagiosCore[Nagios Core]
+
+NagiosCore --> EC2[AWS EC2 - NRPE Agent]
+NagiosCore --> CloudWatch[AWS CloudWatch]
+
+CloudWatch --> SNS[SNS Alert Topic]
+SNS --> Email[Email Alerts]
