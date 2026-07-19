@@ -1,10 +1,10 @@
-# Nagios + CloudWatch Monitoring 🚀
+# Nagios + CloudWatch Monitoring 
 
 This project is a clean monitoring setup where Nagios handles on-prem / instance checks, and CloudWatch handles AWS metrics like CPU, Disk, Status checks, etc.
 
 Basically a hybrid monitoring stack.
 
-## 🔥 What this setup includes
+##  What this setup includes
 
 - Nagios server running on Docker
 - NRPE agent support
@@ -13,7 +13,7 @@ Basically a hybrid monitoring stack.
 - SNS email alerts
 - Architecture diagram included
 
-## 🏗 How to Run (Nagios)
+## How to Run (Nagios)
 
 cd nagios-server
 docker build -t nagios-server .
